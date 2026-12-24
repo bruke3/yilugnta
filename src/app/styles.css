@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+/* Design tokens from docs/design/design-system.md. Each one becomes a Tailwind class, such as bg-sun. */
+@theme {
+  --color-sun: #f6b81c;
+  --color-ink: #1c1411;
+  --color-paper: #fffdf7;
+  --color-blue: #1b4db1;
+  --color-red: #c92f1c;
+  --color-sky: #a9d3ea;
+  --color-leaf: #2f7d4f;
+  --color-pink: #f3a6a0;
+  --font-sans: 'Noto Sans Ethiopic', sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-sun);
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+
+  #root {
+    overflow-x: clip; /* A leaving card must not widen the page. */
+  }
+
+  .pupil {
+    transform: translateX(calc(var(--look, 0) * 1px));
+    transition: transform 150ms;
+  }
+
+  h1,
+  h2 {
+    font-weight: 900;
+  }
+
+  :focus-visible {
+    outline: 4px solid var(--color-blue);
+    outline-offset: 3px;
+  }
+
+  /* Headings receive focus only so screen readers announce a new screen. */
+  h1:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
